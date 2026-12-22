@@ -1,0 +1,1914 @@
+<!doctype html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
+<meta name="theme-color" content="#030712">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="apple-mobile-web-app-title" content="AutoSpa Pro">
+<meta name="mobile-web-app-capable" content="yes">
+<link id="pwa-manifest" rel="manifest" href="">
+<link id="pwa-apple-icon" rel="apple-touch-icon" href="">
+<link id="pwa-favicon" rel="icon" type="image/svg+xml" href="">
+<title>AutoSpa Pro · Control de Taller</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@600;700;800&family=Plus+Jakarta+Sans:wght@400;500;600;700;800;900&display=swap');
+
+:root {
+  --bg: #030712;
+  --bg-accent:
+    radial-gradient(circle at 12% 0%, rgba(16, 185, 129, 0.20), transparent 36%),
+    radial-gradient(circle at 88% 8%, rgba(14, 165, 233, 0.18), transparent 38%),
+    radial-gradient(circle at 50% 100%, rgba(16, 185, 129, 0.10), transparent 45%);
+  --surface: rgba(11, 18, 32, 0.86);
+  --surface-2: rgba(19, 29, 49, 0.90);
+  --surface-3: rgba(30, 44, 70, 0.92);
+  --border: rgba(255, 255, 255, 0.08);
+  --border-hi: rgba(148, 163, 184, 0.22);
+
+  --text: #f8fafc;
+  --text-dim: #94a3b8;
+  --text-muted: #64748b;
+
+  --green: #10b981;
+  --green-dark: #059669;
+  --green-soft: rgba(16, 185, 129, 0.14);
+  --green-border: rgba(16, 185, 129, 0.40);
+
+  --red: #f43f5e;
+  --red-dark: #e11d48;
+  --red-soft: rgba(244, 63, 94, 0.14);
+  --red-border: rgba(244, 63, 94, 0.40);
+
+  --blue: #0ea5e9;
+  --blue-dark: #0284c7;
+  --blue-soft: rgba(14, 165, 233, 0.14);
+  --blue-border: rgba(14, 165, 233, 0.40);
+
+  --amber: #f59e0b;
+  --amber-soft: rgba(245, 158, 11, 0.14);
+  --amber-border: rgba(245, 158, 11, 0.40);
+
+  --radius-sm: 10px;
+  --radius-md: 18px;
+  --radius-lg: 24px;
+}
+
+* {
+  box-sizing: border-box;
+  -webkit-tap-highlight-color: transparent;
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  min-height: 100vh;
+}
+
+body {
+  background-color: var(--bg);
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    var(--bg-accent);
+  background-size: 36px 36px, 36px 36px, cover;
+  background-attachment: fixed;
+  color: var(--text);
+  font-family: "Plus Jakarta Sans", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  font-size: 16px;
+  line-height: 1.45;
+  padding-bottom: 56px;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* Header */
+header {
+  position: sticky;
+  top: 0;
+  z-index: 25;
+  background: rgba(3, 7, 18, 0.82);
+  backdrop-filter: blur(22px);
+  -webkit-backdrop-filter: blur(22px);
+  border-bottom: 1px solid var(--border-hi);
+  padding: 14px 14px 12px;
+  padding-top: max(14px, env(safe-area-inset-top));
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.45);
+}
+
+.header-inner {
+  max-width: 920px;
+  margin: 0 auto;
+}
+
+.top-bar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+}
+
+.logo-box {
+  width: 42px;
+  height: 42px;
+  border-radius: 13px;
+  background: linear-gradient(135deg, #10b981, #0ea5e9);
+  display: grid;
+  place-items: center;
+  color: #021410;
+  font-weight: 900;
+  font-size: 21px;
+  box-shadow: 0 0 24px rgba(16, 185, 129, 0.42), inset 0 1px 0 rgba(255,255,255,0.5);
+}
+
+.brand-title {
+  font-size: 20px;
+  font-weight: 900;
+  letter-spacing: -0.4px;
+  line-height: 1.05;
+}
+
+.brand-title span {
+  color: var(--green);
+  text-shadow: 0 0 16px rgba(16, 185, 129, 0.45);
+}
+
+.brand-sub {
+  font-size: 11.5px;
+  color: var(--text-dim);
+  margin-top: 2px;
+  font-weight: 600;
+}
+
+.live-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  font-family: "JetBrains Mono", monospace;
+  font-size: 12px;
+  font-weight: 800;
+  padding: 7px 12px;
+  border-radius: 999px;
+  background: rgba(15, 23, 42, 0.9);
+  border: 1px solid rgba(16, 185, 129, 0.35);
+  color: #e2e8f0;
+  box-shadow: 0 0 16px rgba(16, 185, 129, 0.14);
+}
+
+.live-dot {
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background: var(--green);
+  box-shadow: 0 0 10px var(--green);
+  animation: pulseDot 1.8s ease-in-out infinite;
+}
+
+@keyframes pulseDot {
+  0%, 100% { transform: scale(1); opacity: 1; }
+  50% { transform: scale(1.25); opacity: 0.65; }
+}
+
+/* Segmented Tabs */
+.tabs {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 6px;
+  margin-top: 12px;
+  background: rgba(2, 6, 23, 0.85);
+  padding: 5px;
+  border-radius: 15px;
+  border: 1px solid var(--border);
+}
+
+.tab {
+  border: 0;
+  background: transparent;
+  color: var(--text-dim);
+  border-radius: 11px;
+  padding: 13px 10px;
+  font-family: inherit;
+  font-weight: 800;
+  font-size: 14px;
+  letter-spacing: 0.5px;
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.tab.active {
+  background: linear-gradient(135deg, rgba(16, 185, 129, 0.22), rgba(14, 165, 233, 0.22));
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.45), inset 0 1px 0 rgba(255,255,255,0.16);
+}
+
+/* Main */
+main {
+  max-width: 920px;
+  margin: 0 auto;
+  padding: 16px 14px;
+}
+
+/* KPI Grid */
+.stats {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.stat {
+  background: linear-gradient(180deg, rgba(22, 33, 56, 0.9) 0%, rgba(11, 18, 32, 0.92) 100%);
+  border: 1px solid var(--border-hi);
+  border-radius: var(--radius-md);
+  padding: 15px 8px;
+  text-align: center;
+  position: relative;
+  overflow: hidden;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255,255,255,0.08);
+  backdrop-filter: blur(12px);
+}
+
+.stat::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 3.5px;
+  background: linear-gradient(90deg, #0ea5e9, #38bdf8);
+  box-shadow: 0 0 14px rgba(14, 165, 233, 0.7);
+}
+
+.stat.s-proc::before {
+  background: linear-gradient(90deg, #f43f5e, #fb7185);
+  box-shadow: 0 0 14px rgba(244, 63, 94, 0.7);
+}
+
+.stat.s-done::before {
+  background: linear-gradient(90deg, #10b981, #34d399);
+  box-shadow: 0 0 14px rgba(16, 185, 129, 0.7);
+}
+
+.stat b {
+  display: block;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 32px;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+.stat.s-proc b { color: #fb7185; text-shadow: 0 0 18px rgba(244, 63, 94, 0.35); }
+.stat.s-done b { color: #34d399; text-shadow: 0 0 18px rgba(16, 185, 129, 0.35); }
+
+.stat span {
+  display: block;
+  margin-top: 6px;
+  font-size: 10.5px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.7px;
+  color: var(--text-dim);
+}
+
+/* Giant Touch Buttons */
+.btn {
+  border: 1px solid transparent;
+  border-radius: 14px;
+  min-height: 54px;
+  padding: 13px 16px;
+  font-family: inherit;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: 0.35px;
+  cursor: pointer;
+  width: 100%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  transition: transform 0.12s ease, filter 0.15s ease, box-shadow 0.2s ease;
+  touch-action: manipulation;
+}
+
+.btn:active { transform: scale(0.96); }
+.btn:hover { filter: brightness(1.07); }
+
+.hero-actions {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+@media (min-width: 560px) {
+  .hero-actions {
+    grid-template-columns: 1.5fr 1fr;
+  }
+}
+
+.btn-giant {
+  min-height: 68px;
+  font-size: 18px;
+  font-weight: 900;
+  border-radius: 17px;
+}
+
+.btn-green {
+  background: linear-gradient(135deg, #10b981 0%, #059669 100%);
+  color: #022c22;
+  box-shadow: 0 10px 28px rgba(16, 185, 129, 0.38), inset 0 1px 0 rgba(255,255,255,0.4);
+}
+
+.btn-scan {
+  background: linear-gradient(135deg, #0ea5e9 0%, #0284c7 100%);
+  color: #031b2b;
+  box-shadow: 0 10px 28px rgba(14, 165, 233, 0.35), inset 0 1px 0 rgba(255,255,255,0.4);
+}
+
+.btn-dark {
+  background: var(--surface-2);
+  color: var(--text);
+  border-color: var(--border-hi);
+}
+
+.btn-amber {
+  background: var(--amber-soft);
+  color: #fcd34d;
+  border-color: var(--amber-border);
+}
+
+.btn-ghost {
+  background: rgba(255, 255, 255, 0.06);
+  color: #e2e8f0;
+  border-color: var(--border);
+}
+
+.btn-sm {
+  min-height: 44px;
+  padding: 9px 12px;
+  font-size: 13px;
+  font-weight: 700;
+  border-radius: 11px;
+  width: auto;
+}
+
+.toolbar {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+/* Search & Inputs */
+.search-wrap {
+  position: relative;
+  margin-bottom: 14px;
+}
+
+.search,
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  min-height: 52px;
+  border: 1.5px solid var(--border-hi);
+  border-radius: 14px;
+  padding: 12px 15px;
+  font-family: inherit;
+  font-size: 16px;
+  background: rgba(7, 12, 24, 0.92);
+  color: var(--text);
+  outline: none;
+  transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+
+.search:focus,
+.field input:focus,
+.field select:focus,
+.field textarea:focus {
+  border-color: var(--blue);
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.25);
+}
+
+.field {
+  margin-bottom: 14px;
+}
+
+.field label {
+  display: block;
+  font-size: 12px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  color: var(--text-dim);
+  margin-bottom: 6px;
+}
+
+.field textarea {
+  min-height: 82px;
+  resize: vertical;
+}
+
+.field select option {
+  background: #0f172a;
+  color: #fff;
+}
+
+/* Section Head + View Toggle */
+.sectionhead {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 22px 2px 10px;
+}
+
+.sectionhead-left {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.sectionhead h2 {
+  font-size: 13px;
+  font-weight: 900;
+  letter-spacing: 0.9px;
+  color: #cbd5e1;
+  margin: 0;
+  text-transform: uppercase;
+}
+
+.count {
+  font-family: "JetBrains Mono", monospace;
+  background: var(--surface-3);
+  color: #fff;
+  border: 1px solid var(--border-hi);
+  border-radius: 999px;
+  padding: 2px 10px;
+  font-size: 12px;
+  font-weight: 800;
+}
+
+/* Vehicle Cards */
+.vehicle {
+  background: linear-gradient(160deg, rgba(22, 33, 56, 0.92) 0%, rgba(11, 18, 32, 0.94) 100%);
+  border: 1px solid var(--border-hi);
+  border-left: 5px solid var(--red);
+  border-radius: var(--radius-md);
+  padding: 15px;
+  margin-bottom: 12px;
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.38), inset 0 1px 0 rgba(255,255,255,0.06);
+  backdrop-filter: blur(10px);
+}
+
+.vehicle.done { border-left-color: var(--green); }
+.vehicle.delivery { border-left-color: var(--blue); }
+
+.vtop {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 10px;
+}
+
+.plate {
+  display: inline-block;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 22px;
+  font-weight: 800;
+  letter-spacing: 2.2px;
+  color: #090d16;
+  background: linear-gradient(180deg, #fde047 0%, #eab308 100%);
+  border: 2px solid #0b0f19;
+  box-shadow: 0 0 0 1px rgba(250, 204, 21, 0.5), 0 6px 14px rgba(0, 0, 0, 0.42);
+  border-radius: 8px;
+  padding: 4px 13px;
+  line-height: 1.2;
+}
+
+.tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  border-radius: 999px;
+  padding: 5px 11px;
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  white-space: nowrap;
+  background: var(--red-soft);
+  color: #fda4af;
+  border: 1px solid var(--red-border);
+}
+
+.tag::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: currentColor;
+  box-shadow: 0 0 8px currentColor;
+}
+
+.tag.ok {
+  background: var(--green-soft);
+  color: #6ee7b7;
+  border-color: var(--green-border);
+}
+
+.tag.deliv {
+  background: var(--blue-soft);
+  color: #7dd3fc;
+  border-color: var(--blue-border);
+}
+
+.details {
+  font-size: 14px;
+  color: var(--text-dim);
+  margin: 10px 0 4px;
+  line-height: 1.5;
+}
+
+.details b { color: #f8fafc; }
+
+.card-flex {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  margin-top: 8px;
+}
+
+.thumb {
+  width: 68px;
+  height: 68px;
+  object-fit: cover;
+  border-radius: 12px;
+  border: 1.5px solid var(--border-hi);
+  cursor: pointer;
+  flex-shrink: 0;
+}
+
+.elapsed {
+  display: inline-flex;
+  align-items: center;
+  font-family: "JetBrains Mono", ui-monospace, monospace;
+  font-size: 25px;
+  font-weight: 800;
+  color: #fb7185;
+  background: var(--red-soft);
+  border: 1px solid var(--red-border);
+  border-radius: 12px;
+  padding: 6px 14px;
+  margin: 10px 0 12px;
+  box-shadow: inset 0 1px 0 rgba(255,255,255,0.06);
+}
+
+.vehicle.done .elapsed {
+  color: #34d399;
+  background: var(--green-soft);
+  border-color: var(--green-border);
+}
+
+.vactions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.vactions .btn {
+  flex: 1;
+  min-width: 105px;
+}
+
+/* Responsive Data Tables */
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+  background: var(--surface);
+  border: 1px solid var(--border-hi);
+  border-radius: var(--radius-md);
+  box-shadow: 0 12px 28px rgba(0, 0, 0, 0.32);
+  margin-bottom: 14px;
+}
+
+table.data-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 13.5px;
+  min-width: 600px;
+}
+
+table.data-table th {
+  text-align: left;
+  padding: 12px;
+  background: var(--surface-2);
+  color: var(--text-dim);
+  font-size: 11px;
+  font-weight: 800;
+  text-transform: uppercase;
+  letter-spacing: 0.6px;
+  border-bottom: 1px solid var(--border-hi);
+  white-space: nowrap;
+}
+
+table.data-table td {
+  padding: 12px;
+  border-bottom: 1px solid var(--border);
+  vertical-align: middle;
+  color: #e2e8f0;
+}
+
+table.data-table tr:last-child td { border-bottom: 0; }
+table.data-table tr:hover td { background: rgba(255, 255, 255, 0.03); }
+
+.tbl-plate {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 800;
+  color: #facc15;
+  letter-spacing: 1px;
+}
+
+.tbl-time {
+  font-family: "JetBrains Mono", monospace;
+  font-weight: 700;
+  color: #34d399;
+}
+
+.empty {
+  text-align: center;
+  color: var(--text-muted);
+  background: rgba(255, 255, 255, 0.025);
+  border: 1.5px dashed var(--border-hi);
+  border-radius: var(--radius-md);
+  padding: 32px 14px;
+  font-size: 14px;
+}
+
+.hidden { display: none !important; }
+
+/* Scanner Modal Styles */
+.scan-preview {
+  width: 100%;
+  max-height: 220px;
+  object-fit: contain;
+  border-radius: 12px;
+  border: 1px solid var(--border-hi);
+  background: #030712;
+  margin: 10px 0;
+}
+
+.progress-bar {
+  width: 100%;
+  height: 10px;
+  background: #0b111d;
+  border-radius: 999px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+  margin: 10px 0 6px;
+}
+
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(90deg, #0ea5e9, #10b981);
+  transition: width 0.25s ease;
+}
+
+.scan-row {
+  background: var(--surface-2);
+  border: 1px solid var(--border-hi);
+  border-radius: 12px;
+  padding: 12px;
+  margin-bottom: 10px;
+}
+
+.scan-row-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+}
+
+.scan-row input,
+.scan-row select {
+  min-height: 44px;
+  font-size: 14px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  border: 1px solid var(--border-hi);
+  background: #0a101d;
+  color: #fff;
+  width: 100%;
+}
+
+/* Modal */
+.modalback {
+  position: fixed;
+  inset: 0;
+  background: rgba(2, 6, 15, 0.85);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 999;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  padding: 10px;
+}
+
+.modal {
+  width: min(100%, 680px);
+  max-height: 92vh;
+  overflow-y: auto;
+  background: #0c1424;
+  border: 1px solid var(--border-hi);
+  border-radius: var(--radius-lg);
+  padding: 20px 18px;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.75);
+}
+
+.modalhead {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 16px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid var(--border);
+}
+
+.modalhead h2 {
+  margin: 0;
+  font-size: 18px;
+  font-weight: 800;
+}
+
+.x {
+  border: 1px solid var(--border-hi);
+  background: var(--surface-2);
+  color: var(--text-dim);
+  border-radius: 10px;
+  width: 40px;
+  height: 40px;
+  font-size: 18px;
+  cursor: pointer;
+}
+
+.notice {
+  background: var(--amber-soft);
+  border: 1px solid var(--amber-border);
+  color: #fde68a;
+  padding: 12px 14px;
+  border-radius: 14px;
+  font-size: 12.5px;
+  line-height: 1.5;
+  margin-top: 20px;
+}
+
+.footer {
+  text-align: center;
+  color: var(--text-muted);
+  font-size: 11.5px;
+  padding: 14px 8px 4px;
+}
+
+.hint {
+  font-size: 12px;
+  color: var(--text-dim);
+  margin-top: 5px;
+}
+
+@media (min-width: 620px) {
+  main { padding: 22px 18px; }
+  .modalback { align-items: center; }
+  .formgrid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 0 12px;
+  }
+  .formgrid .wide {
+    grid-column: 1 / -1;
+  }
+}
+
+.btn-voice {
+  background: linear-gradient(135deg, #f59e0b 0%, #ea580c 100%);
+  color: #1c0a00;
+  box-shadow: 0 10px 28px rgba(245, 158, 11, 0.32), inset 0 1px 0 rgba(255,255,255,0.38);
+}
+.btn-voice.listening {
+  animation: voicePulse 1.1s ease-in-out infinite;
+  box-shadow: 0 0 0 4px rgba(245, 158, 11, 0.35), 0 12px 32px rgba(234, 88, 12, 0.55);
+}
+@keyframes voicePulse {
+  0%, 100% { transform: scale(1); }
+  50% { transform: scale(1.02); }
+}
+.voice-box {
+  background: var(--surface-2);
+  border: 1px solid var(--border-hi);
+  border-radius: 14px;
+  padding: 14px;
+  margin-bottom: 14px;
+}
+.voice-transcript {
+  font-family: "JetBrains Mono", monospace;
+  font-size: 14px;
+  color: #fde68a;
+  min-height: 46px;
+  white-space: pre-wrap;
+}
+.voice-chip {
+  display: inline-block;
+  font-size: 11.5px;
+  padding: 5px 9px;
+  border-radius: 999px;
+  background: rgba(255,255,255,0.06);
+  border: 1px solid var(--border-hi);
+  color: var(--text-dim);
+  margin: 3px 4px 0 0;
+}
+
+</style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="top-bar">
+      <div class="brand">
+        <div class="logo-box">A</div>
+        <div>
+          <div class="brand-title">AUTOSPA <span>PRO</span></div>
+          <div class="brand-sub">Tiempos · Entregas · Escáner de tablero</div>
+        </div>
+      </div>
+      <div class="live-pill"><span class="live-dot"></span><span id="liveClock">--:--</span></div>
+    </div>
+    <div class="tabs">
+      <button type="button" class="tab active" id="tabTimes" onclick="showTab('times')">1. TIEMPOS</button>
+      <button type="button" class="tab" id="tabDeliveries" onclick="showTab('deliveries')">2. ENTREGAS</button>
+    </div>
+  </div>
+</header>
+
+<main>
+  <!-- MODULO 1: TIEMPOS -->
+  <section id="timesView">
+    <div class="stats">
+      <div class="stat"><b id="totalStat">0</b><span>Total del día</span></div>
+      <div class="stat s-proc"><b id="processStat">0</b><span>En proceso</span></div>
+      <div class="stat s-done"><b id="doneStat">0</b><span>Terminados</span></div>
+    </div>
+
+    <div class="hero-actions">
+      <button type="button" class="btn btn-green btn-giant" onclick="openNewVehicle()">＋ NUEVO VEHÍCULO</button>
+      <button type="button" class="btn btn-scan btn-giant" onclick="openBoardScanner()">📷 ESCANEAR TABLERO</button>
+      <button type="button" class="btn btn-voice btn-giant" id="btnHeroVoice" onclick="openVoiceCommand()">🎤 COMANDO POR VOZ</button>
+    </div>
+
+    <div class="toolbar">
+      <button type="button" class="btn btn-dark" onclick="exportDay()">↓ EXPORTAR DÍA (CSV)</button>
+      <button type="button" class="btn btn-amber" onclick="closeDay()">CERRAR DÍA</button>
+    </div>
+
+    <div class="search-wrap">
+      <input class="search" id="timeSearch" placeholder="🔍 Buscar por placa..." oninput="render()">
+    </div>
+
+    <div class="sectionhead">
+      <div class="sectionhead-left">
+        <h2>EN PROCESO</h2>
+        <span class="count" id="processCount">0</span>
+      </div>
+    </div>
+    <div id="processList"></div>
+
+    <div class="sectionhead">
+      <div class="sectionhead-left">
+        <h2>TERMINADOS HOY</h2>
+        <span class="count" id="doneCount">0</span>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" id="toggleDoneViewBtn" onclick="toggleDoneView()">Ver Tabla</button>
+    </div>
+    <div id="doneList"></div>
+  </section>
+
+  <!-- MODULO 2: ENTREGAS -->
+  <section id="deliveriesView" class="hidden">
+    <div class="hero-actions">
+      <button type="button" class="btn btn-scan btn-giant" onclick="openDelivery()">＋ REGISTRAR ENTREGA</button>
+      <button type="button" class="btn btn-dark btn-giant" onclick="exportDeliveries()">↓ EXPORTAR CSV</button>
+    </div>
+
+    <div class="search-wrap">
+      <input class="search" id="deliverySearch" placeholder="🔍 Buscar entrega por placa..." oninput="renderDeliveries()">
+    </div>
+
+    <div class="sectionhead">
+      <div class="sectionhead-left">
+        <h2>ENTREGAS HOY</h2>
+        <span class="count" id="deliveryCount">0</span>
+      </div>
+      <button type="button" class="btn btn-ghost btn-sm" id="toggleDelivViewBtn" onclick="toggleDelivView()">Ver Tarjetas</button>
+    </div>
+    <div id="deliveryList"></div>
+  </section>
+
+  <div class="notice">
+    <b>Guardado automático offline:</b> Todo se almacena en este navegador y dispositivo (IndexedDB). El registro manual, tiempos, tablas y CSV funcionan 100% sin internet. El <i>Escáner de Tablero</i> lee texto de fotos directamente en tu celular (requiere conexión solo la primera vez si el navegador necesita descargar el motor OCR; si estás offline, también puedes pegar el texto o registrar en segundos).
+  </div>
+  <div class="footer" id="saveStatus">Listo · Sin datos precargados</div>
+</main>
+
+<!-- Modal general -->
+<div id="modalBack" class="modalback hidden" onclick="backdropClose(event)">
+  <div class="modal" role="dialog" aria-modal="true">
+    <div class="modalhead">
+      <h2 id="modalTitle">Modal</h2>
+      <button type="button" class="x" onclick="closeModal()">✕</button>
+    </div>
+    <div id="modalBody"></div>
+  </div>
+</div>
+
+<script>
+// === CONFIGURACION PWA E ICONO INTEGRADO ===
+(function setupPWA() {
+  try {
+    const svgIcon = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#10b981"/><stop offset="100%" stop-color="#0ea5e9"/></linearGradient></defs><rect width="512" height="512" rx="112" fill="#030712"/><rect x="36" y="36" width="440" height="440" rx="88" fill="url(#g)"/><text x="256" y="340" font-family="Arial,sans-serif" font-weight="900" font-size="270" text-anchor="middle" fill="#031510">A</text></svg>`;
+    const iconUrl = "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svgIcon);
+
+    const fav = document.getElementById("pwa-favicon");
+    if (fav) fav.href = iconUrl;
+    const apple = document.getElementById("pwa-apple-icon");
+    if (apple) apple.href = iconUrl;
+
+    const manifest = {
+      name: "AutoSpa Pro · Control de Taller",
+      short_name: "AutoSpa Pro",
+      description: "Control de tiempos de servicio, entregas y escáner de tablero offline.",
+      start_url: ".",
+      display: "standalone",
+      background_color: "#030712",
+      theme_color: "#030712",
+      icons: [
+        { src: iconUrl, sizes: "192x192", type: "image/svg+xml", purpose: "any maskable" },
+        { src: iconUrl, sizes: "512x512", type: "image/svg+xml", purpose: "any maskable" }
+      ]
+    };
+    const manifestBlob = new Blob([JSON.stringify(manifest)], { type: "application/manifest+json" });
+    const manEl = document.getElementById("pwa-manifest");
+    if (manEl) manEl.href = URL.createObjectURL(manifestBlob);
+  } catch (e) {}
+})();
+
+// === DATOS Y ESTADO ===
+const SERVICES = [
+  "Lavada Sencilla","PL","PL + Sono","PL + V + TR","Detailing Basic",
+  "P. Cau","Polarizado","Aqua","Mto STN","Mt. Pro",
+  "Mto Full Front","PPF Barniza","PDY Sabado","Otro"
+];
+const TECHS = ["Mauricio","John","Edwin","Juan David","Sin asignar"];
+const DB_NAME = "AutoSpaProDB", STORE = "app";
+
+let state = { days: {}, deliveries: {}, archive: [] };
+let currentDay = dayKey();
+let db = null;
+let activeTab = "times";
+let doneViewMode = "table";
+let delivViewMode = "table";
+let pendingScanRows = [];
+
+function dayKey(d = new Date()) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+}
+function localStamp(d = new Date()) {
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}T${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}`;
+}
+function localInput(iso) {
+  if (!iso) return "";
+  return localStamp(new Date(iso));
+}
+function fmt(iso) {
+  if (!iso) return "—";
+  return new Date(iso).toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit", hour12: false });
+}
+function duration(a, b) {
+  if (!a || !b) return "—";
+  const mins = Math.max(0, Math.floor((new Date(b) - new Date(a)) / 60000));
+  const h = Math.floor(mins / 60), m = mins % 60;
+  return h ? `${h}h ${String(m).padStart(2, "0")}m` : `${m}m`;
+}
+function elapsed(a) {
+  const mins = Math.max(0, Math.floor((Date.now() - new Date(a)) / 60000));
+  return `${Math.floor(mins / 60)}h ${String(mins % 60).padStart(2, "0")}m`;
+}
+function esc(s) {
+  return String(s ?? "").replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+}
+function records() { return state.days[currentDay] || (state.days[currentDay] = []); }
+function deliveries() { return state.deliveries[currentDay] || (state.deliveries[currentDay] = []); }
+
+function updateClock() {
+  const el = document.getElementById("liveClock");
+  if (el) el.textContent = new Date().toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit", hour12: false });
+}
+
+/* IndexedDB + Fallback seguro */
+function openDB() {
+  return new Promise((resolve, reject) => {
+    if (!window.indexedDB) return reject(new Error("Sin IndexedDB"));
+    const req = indexedDB.open(DB_NAME, 1);
+    req.onupgradeneeded = () => req.result.createObjectStore(STORE);
+    req.onsuccess = () => resolve(req.result);
+    req.onerror = () => reject(req.error);
+  });
+}
+
+async function load() {
+  try {
+    db = await openDB();
+    const v = await new Promise((res, rej) => {
+      const r = db.transaction(STORE, "readonly").objectStore(STORE).get("state");
+      r.onsuccess = () => res(r.result);
+      r.onerror = () => rej(r.error);
+    });
+    if (v && typeof v === "object") state = v;
+  } catch (e) {
+    try {
+      const old = localStorage.getItem("autospa_pro_state");
+      if (old) state = JSON.parse(old);
+    } catch (_) {}
+  }
+  updateClock();
+  render();
+  renderDeliveries();
+  setInterval(() => {
+    updateClock();
+    if (activeTab === "times") render();
+  }, 60000);
+}
+
+async function save() {
+  state.days = state.days || {};
+  state.deliveries = state.deliveries || {};
+  try {
+    if (db) {
+      await new Promise((res, rej) => {
+        const tx = db.transaction(STORE, "readwrite");
+        tx.objectStore(STORE).put(state, "state");
+        tx.oncomplete = res;
+        tx.onerror = () => rej(tx.error);
+      });
+    } else {
+      localStorage.setItem("autospa_pro_state", JSON.stringify(state));
+    }
+    document.getElementById("saveStatus").textContent = "Guardado automático · " + new Date().toLocaleTimeString("es-CO", { hour: "2-digit", minute: "2-digit" });
+  } catch (e) {
+    try {
+      localStorage.setItem("autospa_pro_state", JSON.stringify(state));
+    } catch (_) {}
+    document.getElementById("saveStatus").textContent = "Almacenamiento limitado: exporta el CSV del día.";
+  }
+}
+
+/* Navegación */
+function showTab(t) {
+  activeTab = t;
+  document.getElementById("timesView").classList.toggle("hidden", t !== "times");
+  document.getElementById("deliveriesView").classList.toggle("hidden", t !== "deliveries");
+  document.getElementById("tabTimes").classList.toggle("active", t === "times");
+  document.getElementById("tabDeliveries").classList.toggle("active", t === "deliveries");
+  if (t === "deliveries") renderDeliveries();
+  else render();
+}
+
+function toggleDoneView() {
+  doneViewMode = doneViewMode === "table" ? "cards" : "table";
+  render();
+}
+function toggleDelivView() {
+  delivViewMode = delivViewMode === "table" ? "cards" : "table";
+  renderDeliveries();
+}
+
+/* Render Módulo 1 */
+function render() {
+  const all = records();
+  const q = (document.getElementById("timeSearch").value || "").trim().toUpperCase();
+  const filtered = all.filter(v => (v.plate || "").includes(q));
+  const active = all.filter(v => !v.endAt);
+  const done = all.filter(v => v.endAt);
+
+  document.getElementById("totalStat").textContent = all.length;
+  document.getElementById("processStat").textContent = active.length;
+  document.getElementById("doneStat").textContent = done.length;
+  document.getElementById("processCount").textContent = active.length;
+  document.getElementById("doneCount").textContent = done.length;
+  document.getElementById("toggleDoneViewBtn").textContent = doneViewMode === "table" ? "Ver Tarjetas" : "Ver Tabla";
+
+  const activeFiltered = filtered.filter(v => !v.endAt);
+  document.getElementById("processList").innerHTML = activeFiltered.length
+    ? activeFiltered.map(card).join("")
+    : '<div class="empty">No hay vehículos en proceso. Toca <b>＋ NUEVO VEHÍCULO</b> o <b>📷 ESCANEAR TABLERO</b>.</div>';
+
+  const doneFiltered = filtered.filter(v => v.endAt).slice().reverse();
+  if (!doneFiltered.length) {
+    document.getElementById("doneList").innerHTML = '<div class="empty">Todavía no hay servicios terminados hoy.</div>';
+  } else if (doneViewMode === "table") {
+    document.getElementById("doneList").innerHTML = renderDoneTable(doneFiltered);
+  } else {
+    document.getElementById("doneList").innerHTML = doneFiltered.map(card).join("");
+  }
+}
+
+function renderDoneTable(list) {
+  const rows = list.map(v => {
+    const delivered = !!v.deliveredAt;
+    return `<tr>
+      <td><span class="tbl-plate">${esc(v.plate)}</span></td>
+      <td>${esc(v.vehicle || "—")}</td>
+      <td>${esc(v.service)}</td>
+      <td><b>${esc(v.tech)}</b></td>
+      <td>${fmt(v.startAt)}</td>
+      <td>${fmt(v.endAt)}</td>
+      <td><span class="tbl-time">${duration(v.startAt, v.endAt)}</span></td>
+      <td><span class="tag ${delivered ? "deliv" : "ok"}">${delivered ? "ENTREGADO" : "TERMINADO"}</span></td>
+      <td style="white-space:nowrap">
+        <button type="button" class="btn btn-ghost btn-sm" onclick="editVehicle('${esc(v.id)}')">✏️</button>
+        <button type="button" class="btn ${delivered ? "btn-ghost" : "btn-scan"} btn-sm" onclick="quickDelivery('${esc(v.id)}')">${delivered ? "Ver" : "Entregar"}</button>
+        <button type="button" class="btn btn-ghost btn-sm" onclick="deleteVehicle('${esc(v.id)}')">🗑️</button>
+      </td>
+    </tr>`;
+  }).join("");
+  return `<div class="table-wrap"><table class="data-table">
+    <thead><tr>
+      <th>Placa</th><th>Vehículo</th><th>Servicio</th><th>Técnico</th>
+      <th>Entrada</th><th>Salida</th><th>Tiempo</th><th>Estado</th><th>Acciones</th>
+    </tr></thead>
+    <tbody>${rows}</tbody>
+  </table></div>`;
+}
+
+function card(v) {
+  const delivered = !!v.deliveredAt;
+  const tagClass = delivered ? "deliv" : (v.endAt ? "ok" : "");
+  const tagText = delivered ? "ENTREGADO" : (v.endAt ? "TERMINADO" : "EN PROCESO");
+  return `<article class="vehicle ${v.endAt ? "done" : ""}">
+    <div class="vtop">
+      <div class="plate">${esc(v.plate)}</div>
+      <span class="tag ${tagClass}">${tagText}</span>
+    </div>
+    <div class="card-flex">
+      <div class="details" style="margin:6px 0 0">
+        <b>${esc(v.vehicle || "Sin modelo")}</b> · ${esc(v.service)}<br>
+        Técnico: <b>${esc(v.tech)}</b> · Entrada: <b>${fmt(v.startAt)}</b>${v.endAt ? ` · Salida: <b>${fmt(v.endAt)}</b>` : ""}
+      </div>
+      ${v.photo ? `<img src="${v.photo}" class="thumb" alt="Foto ${esc(v.plate)}" onclick="viewPhoto('${esc(v.id)}','vehicle')">` : ""}
+    </div>
+    <div class="elapsed">${v.endAt ? duration(v.startAt, v.endAt) : elapsed(v.startAt)}</div>
+    <div class="vactions">
+      ${!v.endAt ? `<button type="button" class="btn btn-green" onclick="finishVehicle('${esc(v.id)}')">✓ TERMINAR</button>` : ""}
+      <button type="button" class="btn btn-ghost btn-sm" onclick="editVehicle('${esc(v.id)}')">EDITAR</button>
+      <button type="button" class="btn ${delivered ? "btn-ghost" : "btn-scan"} btn-sm" onclick="quickDelivery('${esc(v.id)}')">${delivered ? "VER ENTREGA" : "ENTREGAR"}</button>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="deleteVehicle('${esc(v.id)}')">ELIMINAR</button>
+    </div>
+  </article>`;
+}
+
+/* Modal helpers */
+function openModal(title, body) {
+  document.getElementById("modalTitle").textContent = title;
+  document.getElementById("modalBody").innerHTML = body;
+  document.getElementById("modalBack").classList.remove("hidden");
+}
+function closeModal() { document.getElementById("modalBack").classList.add("hidden"); }
+function backdropClose(e) { if (e.target.id === "modalBack") closeModal(); }
+function opts(arr, selected) {
+  return arr.map(x => `<option value="${esc(x)}" ${x === selected ? "selected" : ""}>${esc(x)}</option>`).join("");
+}
+
+function viewPhoto(id, type) {
+  const item = type === "vehicle" ? records().find(x => x.id === id) : deliveries().find(x => x.id === id);
+  if (!item?.photo) return;
+  openModal(`Foto · ${item.plate}`, `<img src="${item.photo}" style="width:100%;border-radius:12px;border:1px solid var(--border-hi)">`);
+}
+
+/* Formulario Vehículo */
+function vehicleForm(v = {}) {
+  const editing = !!v.id;
+  openModal(editing ? "Editar vehículo" : "Nuevo vehículo", `
+    <form onsubmit="submitVehicle(event,'${esc(v.id || "")}')">
+      <div class="formgrid">
+        <div class="field">
+          <label>PLACA *</label>
+          <input id="fPlate" required maxlength="12" autocomplete="off" placeholder="ABC123" value="${esc(v.plate || "")}" oninput="this.value=this.value.toUpperCase().replace(/\\s/g,'')">
+        </div>
+        <div class="field">
+          <label>VEHÍCULO / MODELO</label>
+          <input id="fVehicle" placeholder="Ej: Toyota Corolla, Mazda CX-5" value="${esc(v.vehicle || "")}">
+        </div>
+        <div class="field">
+          <label>SERVICIO *</label>
+          <select id="fService" required>${opts(SERVICES, v.service || SERVICES[0])}</select>
+        </div>
+        <div class="field">
+          <label>TÉCNICO *</label>
+          <select id="fTech" required>${opts(TECHS, v.tech || "Sin asignar")}</select>
+        </div>
+        <div class="field">
+          <label>HORA DE ENTRADA (auto)</label>
+          <input id="fStart" type="datetime-local" value="${esc(v.startAt ? localInput(v.startAt) : localStamp())}">
+        </div>
+        <div class="field">
+          <label>HORA DE SALIDA ${editing ? "(opcional)" : "(auto al terminar)"}</label>
+          <input id="fEnd" type="datetime-local" value="${esc(v.endAt ? localInput(v.endAt) : "")}">
+        </div>
+        <div class="field wide">
+          <label>FOTO DE INGRESO (opcional)</label>
+          <input id="fPhoto" type="file" accept="image/*" capture="environment">
+          <div class="hint">Puedes tomar foto a la placa o al carro desde la cámara.</div>
+        </div>
+      </div>
+      <button class="btn btn-green btn-giant" type="submit">${editing ? "GUARDAR CAMBIOS" : "▶ INICIAR SERVICIO"}</button>
+    </form>
+  `);
+}
+
+function openNewVehicle() { vehicleForm(); }
+
+async function photoData(file) {
+  if (!file) return null;
+  return await new Promise(resolve => {
+    const r = new FileReader();
+    r.onload = () => resolve(r.result);
+    r.onerror = () => resolve(null);
+    r.readAsDataURL(file);
+  });
+}
+
+async function submitVehicle(e, id) {
+  e.preventDefault();
+  const plate = document.getElementById("fPlate").value.trim().toUpperCase();
+  if (!plate) return;
+  const startVal = document.getElementById("fStart").value || localStamp();
+  const endVal = document.getElementById("fEnd").value;
+  const old = id ? records().find(x => x.id === id) : null;
+  const fileEl = document.getElementById("fPhoto");
+  const photo = (fileEl && fileEl.files && fileEl.files[0]) ? await photoData(fileEl.files[0]) : null;
+  const v = old || {
+    id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.floor(Math.random() * 1000),
+    createdAt: new Date().toISOString()
+  };
+  Object.assign(v, {
+    plate,
+    vehicle: document.getElementById("fVehicle").value.trim(),
+    service: document.getElementById("fService").value,
+    tech: document.getElementById("fTech").value,
+    startAt: new Date(startVal).toISOString(),
+    endAt: endVal ? new Date(endVal).toISOString() : null
+  });
+  if (photo) v.photo = photo;
+  if (!old) records().push(v);
+  await save();
+  closeModal();
+  render();
+}
+
+function editVehicle(id) {
+  const v = records().find(x => x.id === id);
+  if (v) vehicleForm(v);
+}
+
+async function finishVehicle(id) {
+  const v = records().find(x => x.id === id);
+  if (!v || v.endAt) return;
+  if (!confirm(`¿Terminar el servicio de ${v.plate}?`)) return;
+  v.endAt = new Date().toISOString();
+  await save();
+  render();
+}
+
+async function deleteVehicle(id) {
+  const v = records().find(x => x.id === id);
+  if (v && confirm(`¿Eliminar el registro de ${v.plate}? Esta acción no se puede deshacer.`)) {
+    state.days[currentDay] = records().filter(x => x.id !== id);
+    await save();
+    render();
+  }
+}
+
+/* ESCÁNER DE TABLERO (OCR + PARSER) */
+function openBoardScanner() {
+  pendingScanRows = [];
+  openModal("📷 Escáner Inteligente de Tablero", `
+    <p style="font-size:13.5px;color:var(--text-dim);margin-top:0">
+      Toma una foto al tablero o lista de papel y el sistema detectará automáticamente <b>placas, modelo, servicio, técnico y hora</b> para cargarlos directo a la tabla.
+    </p>
+    <div class="field">
+      <label>1. TOMAR FOTO O SUBIR IMAGEN DEL TABLERO</label>
+      <input id="scanFile" type="file" accept="image/*" capture="environment" onchange="previewAndScan(this)">
+    </div>
+    <img id="scanImgPreview" class="scan-preview hidden" alt="Vista previa del tablero">
+    <div id="scanProgressWrap" class="hidden">
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--text-dim)">
+        <span id="scanStatusText">Preparando escáner OCR...</span>
+        <span id="scanPctText">0%</span>
+      </div>
+      <div class="progress-bar"><div id="scanProgressFill" class="progress-fill"></div></div>
+    </div>
+
+    <div class="field" style="margin-top:14px">
+      <label>O PEGA EL TEXTO DE WHATSAPP / TABLERO</label>
+      <textarea id="rawBoardText" placeholder="Ejemplo:
+ABC123 Toyota Corolla Lavada Sencilla Mauricio 08:15
+XYZ789 Mazda CX-5 Polarizado John 09:30"></textarea>
+    </div>
+    <button class="btn btn-scan" type="button" onclick="parseFromTextarea()" style="margin-bottom:14px">⚡ ANALIZAR TEXTO Y EXTRAER DATOS</button>
+
+    <div id="scanResultsArea"></div>
+  `);
+}
+
+function loadTesseractScript() {
+  return new Promise((resolve, reject) => {
+    if (window.Tesseract) return resolve(window.Tesseract);
+    const s = document.createElement("script");
+    s.src = "https://cdn.jsdelivr.net/npm/tesseract.js@5/dist/tesseract.min.js";
+    s.onload = () => resolve(window.Tesseract);
+    s.onerror = () => reject(new Error("Sin conexión para descargar el motor OCR."));
+    document.head.appendChild(s);
+  });
+}
+
+async function previewAndScan(input) {
+  const file = input.files && input.files[0];
+  if (!file) return;
+  const imgData = await photoData(file);
+  const imgEl = document.getElementById("scanImgPreview");
+  imgEl.src = imgData;
+  imgEl.classList.remove("hidden");
+
+  const wrap = document.getElementById("scanProgressWrap");
+  const statusEl = document.getElementById("scanStatusText");
+  const pctEl = document.getElementById("scanPctText");
+  const fillEl = document.getElementById("scanProgressFill");
+  wrap.classList.remove("hidden");
+  statusEl.textContent = "Cargando motor OCR...";
+  pctEl.textContent = "5%";
+  fillEl.style.width = "5%";
+
+  try {
+    const Tesseract = await loadTesseractScript();
+    const result = await Tesseract.recognize(imgData, "spa", {
+      logger: m => {
+        if (m.status === "recognizing text") {
+          const p = Math.round((m.progress || 0) * 100);
+          statusEl.textContent = "Leyendo texto del tablero...";
+          pctEl.textContent = p + "%";
+          fillEl.style.width = p + "%";
+        } else if (m.status) {
+          statusEl.textContent = "Preparando reconocimiento...";
+        }
+      }
+    });
+    const text = (result && result.data && result.data.text) ? result.data.text : "";
+    statusEl.textContent = "Lectura completada. Revisa los datos abajo:";
+    pctEl.textContent = "100%";
+    fillEl.style.width = "100%";
+    document.getElementById("rawBoardText").value = text.trim();
+    parseBoardText(text);
+  } catch (err) {
+    statusEl.textContent = "No se pudo ejecutar el OCR (¿sin internet?). Puedes escribir o pegar el texto arriba.";
+    pctEl.textContent = "!";
+    fillEl.style.width = "0%";
+  }
+}
+
+function parseFromTextarea() {
+  const txt = document.getElementById("rawBoardText").value || "";
+  if (!txt.trim()) {
+    alert("Primero toma una foto o pega texto del tablero.");
+    return;
+  }
+  parseBoardText(txt);
+}
+
+function parseBoardText(text) {
+  const lines = text.split(/\r?\n/).map(l => l.trim()).filter(l => l.length >= 4);
+  const plateRegex = /\b([A-Z]{3}[-\s]?[0-9]{2,3}[A-Z]?)\b/i;
+  const timeRegex = /\b([01]?\d|2[0-3]):([0-5]\d)\b/;
+  const extracted = [];
+
+  for (const line of lines) {
+    const pMatch = line.match(plateRegex);
+    if (!pMatch) continue;
+    const plate = pMatch[1].replace(/[-\s]/g, "").toUpperCase();
+
+    const tMatch = line.match(timeRegex);
+    const startStamp = tMatch
+      ? `${currentDay}T${String(tMatch[1]).padStart(2, "0")}:${tMatch[2]}`
+      : localStamp();
+
+    let tech = "Sin asignar";
+    for (const t of TECHS) {
+      if (t !== "Sin asignar" && line.toLowerCase().includes(t.toLowerCase())) {
+        tech = t;
+        break;
+      }
+    }
+
+    let service = "Otro";
+    const sortedServices = [...SERVICES].filter(s => s !== "Otro").sort((a, b) => b.length - a.length);
+    for (const s of sortedServices) {
+      if (line.toLowerCase().includes(s.toLowerCase())) {
+        service = s;
+        break;
+      }
+    }
+
+    let vehicle = line
+      .replace(pMatch[0], "")
+      .replace(tMatch ? tMatch[0] : "", "")
+      .replace(tech !== "Sin asignar" ? new RegExp(tech, "ig") : /$^/, "")
+      .replace(service !== "Otro" ? new RegExp(service.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "ig") : /$^/, "")
+      .replace(/[|,;:\-–—]+/g, " ")
+      .replace(/\s{2,}/g, " ")
+      .trim();
+
+    extracted.push({ plate, vehicle, service, tech, startStamp });
+  }
+
+  pendingScanRows = extracted;
+  renderScanResults();
+}
+
+function renderScanResults() {
+  const area = document.getElementById("scanResultsArea");
+  if (!pendingScanRows.length) {
+    area.innerHTML = `<div class="empty">No se detectaron placas automáticamente. Asegúrate de que las placas estén claras (ej: <b>ABC123</b>) o corrige el texto arriba y vuelve a pulsar Analizar.</div>`;
+    return;
+  }
+  area.innerHTML = `
+    <div class="sectionhead" style="margin-top:8px">
+      <h2>Detectados (${pendingScanRows.length}) — Revisa y guarda</h2>
+    </div>
+    ${pendingScanRows.map((r, i) => `
+      <div class="scan-row">
+        <div class="scan-row-grid">
+          <div><label style="font-size:10px;color:var(--text-dim)">PLACA</label><input value="${esc(r.plate)}" oninput="pendingScanRows[${i}].plate=this.value.toUpperCase().replace(/\\s/g,'')"></div>
+          <div><label style="font-size:10px;color:var(--text-dim)">VEHÍCULO / MODELO</label><input value="${esc(r.vehicle)}" oninput="pendingScanRows[${i}].vehicle=this.value"></div>
+          <div><label style="font-size:10px;color:var(--text-dim)">SERVICIO</label><select onchange="pendingScanRows[${i}].service=this.value">${opts(SERVICES, r.service)}</select></div>
+          <div><label style="font-size:10px;color:var(--text-dim)">TÉCNICO</label><select onchange="pendingScanRows[${i}].tech=this.value">${opts(TECHS, r.tech)}</select></div>
+          <div style="grid-column:1/-1"><label style="font-size:10px;color:var(--text-dim)">HORA DE ENTRADA</label><input type="datetime-local" value="${esc(r.startStamp)}" onchange="pendingScanRows[${i}].startStamp=this.value"></div>
+        </div>
+        <button type="button" class="btn btn-ghost btn-sm" style="margin-top:8px;width:100%" onclick="pendingScanRows.splice(${i},1);renderScanResults()">Quitar esta fila</button>
+      </div>
+    `).join("")}
+    <button type="button" class="btn btn-green btn-giant" onclick="importScannedRows()">✓ CARGAR ${pendingScanRows.length} VEHÍCULOS AL TALLER</button>
+  `;
+}
+
+async function importScannedRows() {
+  if (!pendingScanRows.length) return;
+  for (const r of pendingScanRows) {
+    const plate = (r.plate || "").trim().toUpperCase();
+    if (!plate) continue;
+    records().push({
+      id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.floor(Math.random() * 1000),
+      createdAt: new Date().toISOString(),
+      plate,
+      vehicle: (r.vehicle || "").trim(),
+      service: r.service || "Otro",
+      tech: r.tech || "Sin asignar",
+      startAt: new Date(r.startStamp || localStamp()).toISOString(),
+      endAt: null
+    });
+  }
+  await save();
+  closeModal();
+  render();
+}
+
+/* MODULO 2: ENTREGAS */
+function openDelivery(vehicleId) {
+  const v = vehicleId ? records().find(x => x.id === vehicleId) : null;
+  const plateOptions = records().map(x => `<option value="${esc(x.plate)}">${esc(x.plate)} · ${esc(x.vehicle || x.service)}</option>`).join("");
+  openModal("Registrar entrega", `
+    <form onsubmit="submitDelivery(event)">
+      <div class="field">
+        <label>PLACA *</label>
+        <input id="dPlate" list="plateChoices" required autocomplete="off" placeholder="Selecciona o escribe la placa" value="${esc(v?.plate || "")}" oninput="this.value=this.value.toUpperCase().replace(/\\s/g,'')">
+        <datalist id="plateChoices">${plateOptions}</datalist>
+      </div>
+      <div class="field">
+        <label>QUIÉN RECIBE / QUIÉN ENTREGA *</label>
+        <input id="dPerson" required placeholder="Cliente, nombre o técnico">
+      </div>
+      <div class="field">
+        <label>NOTA</label>
+        <textarea id="dNote" placeholder="Llaves, documentos, revisión de garantía, pendiente..."></textarea>
+      </div>
+      <div class="field">
+        <label>FOTO DE ENTREGA (opcional)</label>
+        <input id="dPhoto" type="file" accept="image/*" capture="environment">
+      </div>
+      <button class="btn btn-scan btn-giant" type="submit">✓ REGISTRAR ENTREGA</button>
+    </form>
+  `);
+}
+
+async function submitDelivery(e) {
+  e.preventDefault();
+  const plate = document.getElementById("dPlate").value.trim().toUpperCase();
+  if (!plate) return;
+  const v = records().find(x => x.plate === plate);
+  const fileEl = document.getElementById("dPhoto");
+  const photo = (fileEl && fileEl.files && fileEl.files[0]) ? await photoData(fileEl.files[0]) : null;
+  const d = {
+    id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.floor(Math.random() * 1000),
+    plate,
+    person: document.getElementById("dPerson").value.trim(),
+    note: document.getElementById("dNote").value.trim(),
+    at: new Date().toISOString(),
+    photo
+  };
+  deliveries().push(d);
+  if (v) v.deliveredAt = d.at;
+  await save();
+  closeModal();
+  render();
+  renderDeliveries();
+}
+
+function quickDelivery(id) {
+  const v = records().find(x => x.id === id);
+  if (v?.deliveredAt) {
+    const d = deliveries().find(x => x.plate === v.plate);
+    alert(d ? `Entrega: ${fmt(d.at)}\nRecibe/entrega: ${d.person}\nNota: ${d.note || "—"}` : "Este vehículo figura como entregado.");
+    return;
+  }
+  openDelivery(id);
+}
+
+function renderDeliveries() {
+  const q = (document.getElementById("deliverySearch").value || "").trim().toUpperCase();
+  const list = deliveries().filter(d => (d.plate || "").includes(q)).slice().reverse();
+  document.getElementById("deliveryCount").textContent = deliveries().length;
+  document.getElementById("toggleDelivViewBtn").textContent = delivViewMode === "table" ? "Ver Tarjetas" : "Ver Tabla";
+
+  if (!list.length) {
+    document.getElementById("deliveryList").innerHTML = '<div class="empty">No hay entregas registradas hoy.</div>';
+    return;
+  }
+  if (delivViewMode === "table") {
+    const rows = list.map(d => `<tr>
+      <td><span class="tbl-plate">${esc(d.plate)}</span></td>
+      <td><b>${esc(d.person)}</b></td>
+      <td>${esc(d.note || "—")}</td>
+      <td><span class="tbl-time">${fmt(d.at)}</span></td>
+      <td>${d.photo ? `<button type="button" class="btn btn-ghost btn-sm" onclick="viewPhoto('${esc(d.id)}','delivery')">Ver</button>` : "—"}</td>
+    </tr>`).join("");
+    document.getElementById("deliveryList").innerHTML = `<div class="table-wrap"><table class="data-table">
+      <thead><tr><th>Placa</th><th>Quién recibe / entrega</th><th>Nota</th><th>Hora</th><th>Foto</th></tr></thead>
+      <tbody>${rows}</tbody>
+    </table></div>`;
+  } else {
+    document.getElementById("deliveryList").innerHTML = list.map(d => `
+      <article class="vehicle delivery">
+        <div class="vtop"><div class="plate">${esc(d.plate)}</div><span class="tag deliv">ENTREGADO</span></div>
+        <div class="card-flex">
+          <div class="details" style="margin:6px 0 0">
+            <b>Recibe / entrega:</b> ${esc(d.person)}<br>
+            <b>Hora:</b> ${fmt(d.at)}<br>
+            <b>Nota:</b> ${esc(d.note || "—")}
+          </div>
+          ${d.photo ? `<img src="${d.photo}" class="thumb" onclick="viewPhoto('${esc(d.id)}','delivery')">` : ""}
+        </div>
+      </article>
+    `).join("");
+  }
+}
+
+/* CSV & Cierre de día */
+function csvCell(x) { return '"' + String(x ?? "").replace(/"/g, '""') + '"'; }
+function downloadCSV(name, rows) {
+  const csv = "\uFEFF" + rows.map(r => r.map(csvCell).join(";")).join("\r\n");
+  const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
+  const url = URL.createObjectURL(blob), a = document.createElement("a");
+  a.href = url; a.download = name; a.click();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+}
+function exportDay() {
+  const a = records();
+  if (!a.length) { alert("No hay vehículos para exportar."); return; }
+  downloadCSV(`autospa_tiempos_${currentDay}.csv`, [
+    ["Placa", "Vehiculo", "Servicio", "Tecnico", "Entrada", "Salida", "Tiempo"],
+    ...a.map(v => [v.plate, v.vehicle, v.service, v.tech, fmt(v.startAt), fmt(v.endAt), v.endAt ? duration(v.startAt, v.endAt) : "En proceso"])
+  ]);
+}
+function exportDeliveries() {
+  const a = deliveries();
+  if (!a.length) { alert("No hay entregas para exportar."); return; }
+  downloadCSV(`autospa_entregas_${currentDay}.csv`, [
+    ["Placa", "Quien recibe/entrega", "Nota", "Hora"],
+    ...a.map(d => [d.plate, d.person, d.note, fmt(d.at)])
+  ]);
+}
+async function closeDay() {
+  const a = records(), d = deliveries();
+  if (!a.length && !d.length) { alert("La jornada ya está vacía."); return; }
+  if (!confirm(`¿Cerrar la jornada ${currentDay}?\nSe descargarán los CSV y se archivarán ${a.length} vehículos y ${d.length} entregas antes de dejar la pantalla vacía.`)) return;
+  if (a.length) exportDay();
+  if (d.length) exportDeliveries();
+  state.archive.push({ date: currentDay, vehicles: a, deliveries: d, closedAt: new Date().toISOString() });
+  state.days[currentDay] = [];
+  state.deliveries[currentDay] = [];
+  currentDay = dayKey();
+  await save();
+  render();
+  renderDeliveries();
+  alert("Jornada archivada. La pantalla quedó lista para un nuevo día.");
+}
+
+
+// === COMANDOS POR VOZ (WEB SPEECH API) ===
+let voiceRec = null;
+let voiceDraft = null;
+
+function getSpeechRecognition() {
+  return window.SpeechRecognition || window.webkitSpeechRecognition || null;
+}
+
+function openVoiceCommand() {
+  const SR = getSpeechRecognition();
+  openModal("🎤 Control por Voz", `
+    <p style="font-size:13.5px;color:var(--text-dim);margin-top:0">
+      Habla claro para <b>agregar</b>, <b>terminar</b>, <b>entregar</b> o <b>buscar</b> vehículos. Revisa la vista previa antes de aplicar.
+    </p>
+    ${!SR ? `<div class="notice" style="margin-top:0;margin-bottom:12px">
+      Este navegador no expone <b>SpeechRecognition</b> de forma nativa (en iPhone/Safari a veces está bloqueado en PWA). Puedes escribir o dictar con el micrófono del teclado abajo y pulsar <b>Interpretar</b>.
+    </div>` : ""}
+    <div style="display:flex;gap:8px;margin-bottom:12px;flex-wrap:wrap">
+      <button type="button" class="btn btn-voice" id="btnToggleListen" style="flex:1" onclick="toggleVoiceListen()">🎙️ EMPEZAR A ESCUCHAR</button>
+      <button type="button" class="btn btn-ghost btn-sm" onclick="stopVoiceListen()">Detener</button>
+    </div>
+    <div class="field">
+      <label>TRANSCRIPCIÓN / DICTAR CON TECLADO</label>
+      <textarea id="voiceText" placeholder="Ej: agregar placa ABC123 Toyota Corolla polarizado técnico Mauricio" oninput="interpretVoiceText(this.value)"></textarea>
+    </div>
+    <div class="voice-box">
+      <div style="font-size:11px;font-weight:800;color:var(--text-dim);text-transform:uppercase;margin-bottom:6px">Ejemplos rápidos</div>
+      <span class="voice-chip">"agregar ABC123 Mazda CX-5 PL Mauricio"</span>
+      <span class="voice-chip">"terminar ABC123"</span>
+      <span class="voice-chip">"entregar ABC123 a Carlos llaves listas"</span>
+      <span class="voice-chip">"buscar ABC123"</span>
+    </div>
+    <div id="voiceParsedArea"></div>
+  `);
+  if (SR) startVoiceListen();
+}
+
+function startVoiceListen() {
+  const SR = getSpeechRecognition();
+  if (!SR) return;
+  stopVoiceListen();
+  try {
+    voiceRec = new SR();
+    voiceRec.lang = "es-CO";
+    voiceRec.interimResults = true;
+    voiceRec.maxAlternatives = 1;
+
+    const btn = document.getElementById("btnToggleListen");
+    const heroBtn = document.getElementById("btnHeroVoice");
+    if (btn) { btn.classList.add("listening"); btn.textContent = "🔴 ESCUCHANDO..."; }
+    if (heroBtn) heroBtn.classList.add("listening");
+
+    voiceRec.onresult = (event) => {
+      let transcript = "";
+      for (let i = 0; i < event.results.length; i++) {
+        transcript += event.results[i][0].transcript + " ";
+      }
+      const clean = transcript.trim();
+      const ta = document.getElementById("voiceText");
+      if (ta) ta.value = clean;
+      interpretVoiceText(clean);
+    };
+
+    voiceRec.onerror = () => {
+      stopVoiceListen();
+    };
+
+    voiceRec.onend = () => {
+      stopVoiceListen();
+    };
+
+    voiceRec.start();
+  } catch (_) {
+    stopVoiceListen();
+  }
+}
+
+function stopVoiceListen() {
+  if (voiceRec) {
+    try { voiceRec.stop(); } catch (_) {}
+    voiceRec = null;
+  }
+  const btn = document.getElementById("btnToggleListen");
+  const heroBtn = document.getElementById("btnHeroVoice");
+  if (btn) { btn.classList.remove("listening"); btn.textContent = "🎙️ EMPEZAR A ESCUCHAR"; }
+  if (heroBtn) heroBtn.classList.remove("listening");
+}
+
+function toggleVoiceListen() {
+  if (voiceRec) stopVoiceListen();
+  else startVoiceListen();
+}
+
+function normalizePlateCandidate(raw) {
+  const compact = String(raw || "").toUpperCase().replace(/[^A-Z0-9]/g, "");
+  const m = compact.match(/([A-Z]{3}[0-9]{2,3}[A-Z]?)/);
+  return m ? m[1] : "";
+}
+
+function interpretVoiceText(text) {
+  const area = document.getElementById("voiceParsedArea");
+  if (!area) return;
+  const raw = String(text || "").trim();
+  if (!raw) {
+    voiceDraft = null;
+    area.innerHTML = "";
+    return;
+  }
+
+  const lower = raw.toLowerCase();
+  const plateMatch = raw.match(/\b([a-z]{3}[\s-]?[0-9]{2,3}[a-z]?)\b/i);
+  const plate = plateMatch ? plateMatch[1].replace(/[\s-]/g, "").toUpperCase() : normalizePlateCandidate(raw);
+
+  let action = "ADD";
+  if (/\b(buscar|filtrar|encontrar)\b/.test(lower)) action = "SEARCH";
+  else if (/\b(entregar|entrega|despachar)\b/.test(lower)) action = "DELIVER";
+  else if (/\b(terminar|finalizar|listo|cerrar servicio)\b/.test(lower)) action = "FINISH";
+
+  let tech = "Sin asignar";
+  for (const t of TECHS) {
+    if (t !== "Sin asignar" && lower.includes(t.toLowerCase())) {
+      tech = t;
+      break;
+    }
+  }
+
+  let service = "Otro";
+  const sortedServices = [...SERVICES].filter(s => s !== "Otro").sort((a, b) => b.length - a.length);
+  for (const s of sortedServices) {
+    if (lower.includes(s.toLowerCase())) {
+      service = s;
+      break;
+    }
+  }
+
+  let person = "";
+  const pMatch = raw.match(/\b(?:a|recibe|para)\s+([A-Za-zÁÉÍÓÚáéíóúñÑ ]{2,28})/i);
+  if (pMatch) person = pMatch[1].replace(/\b(con|nota|llaves)\b.*/i, "").trim();
+
+  let vehicle = raw
+    .replace(/\b(agregar|nuevo|veh[ií]culo|registrar|terminar|finalizar|entregar|buscar|placa|servicio|t[eé]cnico|a|para)\b/gi, " ")
+    .replace(plateMatch ? plateMatch[0] : "", " ")
+    .replace(tech !== "Sin asignar" ? new RegExp(tech, "ig") : /\$^/, " ")
+    .replace(service !== "Otro" ? new RegExp(service.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "ig") : /\$^/, " ")
+    .replace(/\s{2,}/g, " ")
+    .trim();
+
+  voiceDraft = { action, plate, vehicle, service, tech, person, note: raw };
+
+  area.innerHTML = `
+    <div class="scan-row">
+      <div style="font-size:12px;font-weight:800;color:#6ee7b7;margin-bottom:8px">ACCIÓN DETECTADA</div>
+      <div class="scan-row-grid">
+        <div>
+          <label style="font-size:10px;color:var(--text-dim)">ACCIÓN</label>
+          <select onchange="voiceDraft.action=this.value">
+            <option value="ADD" ${action==="ADD"?"selected":""}>Agregar vehículo</option>
+            <option value="FINISH" ${action==="FINISH"?"selected":""}>Terminar servicio</option>
+            <option value="DELIVER" ${action==="DELIVER"?"selected":""}>Registrar entrega</option>
+            <option value="SEARCH" ${action==="SEARCH"?"selected":""}>Buscar placa</option>
+          </select>
+        </div>
+        <div>
+          <label style="font-size:10px;color:var(--text-dim)">PLACA</label>
+          <input value="${esc(plate)}" oninput="voiceDraft.plate=this.value.toUpperCase().replace(/\s/g,'')">
+        </div>
+        <div>
+          <label style="font-size:10px;color:var(--text-dim)">VEHÍCULO / MODELO</label>
+          <input value="${esc(vehicle)}" oninput="voiceDraft.vehicle=this.value">
+        </div>
+        <div>
+          <label style="font-size:10px;color:var(--text-dim)">SERVICIO</label>
+          <select onchange="voiceDraft.service=this.value">${opts(SERVICES, service)}</select>
+        </div>
+        <div>
+          <label style="font-size:10px;color:var(--text-dim)">TÉCNICO</label>
+          <select onchange="voiceDraft.tech=this.value">${opts(TECHS, tech)}</select>
+        </div>
+        <div>
+          <label style="font-size:10px;color:var(--text-dim)">RECIBE / ENTREGA</label>
+          <input value="${esc(person)}" placeholder="Cliente o técnico" oninput="voiceDraft.person=this.value">
+        </div>
+      </div>
+      <button type="button" class="btn btn-green btn-giant" style="margin-top:12px" onclick="applyVoiceDraft()">✓ EJECUTAR COMANDO</button>
+    </div>
+  `;
+}
+
+async function applyVoiceDraft() {
+  if (!voiceDraft) return;
+  stopVoiceListen();
+  const d = voiceDraft;
+  const plate = (d.plate || "").trim().toUpperCase();
+
+  if (d.action === "SEARCH") {
+    showTab("times");
+    document.getElementById("timeSearch").value = plate;
+    render();
+    closeModal();
+    return;
+  }
+
+  if (!plate) {
+    alert("Indica o dicta una placa válida (ej: ABC123).");
+    return;
+  }
+
+  if (d.action === "ADD") {
+    records().push({
+      id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.floor(Math.random() * 1000),
+      createdAt: new Date().toISOString(),
+      plate,
+      vehicle: (d.vehicle || "").trim(),
+      service: d.service || "Otro",
+      tech: d.tech || "Sin asignar",
+      startAt: new Date().toISOString(),
+      endAt: null
+    });
+    await save();
+    closeModal();
+    showTab("times");
+    render();
+    return;
+  }
+
+  if (d.action === "FINISH") {
+    const v = records().find(x => x.plate === plate && !x.endAt) || records().find(x => x.plate === plate);
+    if (!v) { alert(`No encontré la placa ${plate} en la jornada de hoy.`); return; }
+    v.endAt = new Date().toISOString();
+    await save();
+    closeModal();
+    showTab("times");
+    render();
+    return;
+  }
+
+  if (d.action === "DELIVER") {
+    const v = records().find(x => x.plate === plate);
+    const at = new Date().toISOString();
+    deliveries().push({
+      id: (window.crypto && crypto.randomUUID) ? crypto.randomUUID() : String(Date.now()) + Math.floor(Math.random() * 1000),
+      plate,
+      person: (d.person || d.tech || "Cliente").trim(),
+      note: (d.note || "").trim(),
+      at,
+      photo: null
+    });
+    if (v) {
+      if (!v.endAt) v.endAt = at;
+      v.deliveredAt = at;
+    }
+    await save();
+    closeModal();
+    showTab("deliveries");
+    render();
+    renderDeliveries();
+  }
+}
+
+const _origCloseModal = closeModal;
+closeModal = function() {
+  stopVoiceListen();
+  _origCloseModal();
+};
+
+// Iniciar app
+if (document.readyState === "loading") {
+  document.addEventListener("DOMContentLoaded", load);
+} else {
+  load();
+}
+</script>
+</body>
+</html>
